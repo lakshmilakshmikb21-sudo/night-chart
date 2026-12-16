@@ -1,0 +1,5 @@
+Chart is a canvas; exact values are PNG images (data URIs) in the inline script's points array, shown in the tooltip.
+Steps: 1) ga6 open (chart URL from exam page: <your chart URL from the exam page>)
+2) parse points JSON from inline_script_0.js, decode each base64 PNG
+3) montage upscaled images and read digits visually (no OCR available)
+4) map label D01..D12 to the integer shown; checked against bucket heights (bucket*5k).
