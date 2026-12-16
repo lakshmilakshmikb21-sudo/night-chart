@@ -1,3 +1,4 @@
-Chart data is inline in the page script: each point has a label and a PNG image of the digits (bucket field is only a rough height).
-Steps: open chart URL "<your chart URL from the exam page>" ; read inline script; base64-decode each point's PNG
-(re.findall(r'"label":"(D\d+)".*?base64,([^"]+)"')), upscale and read the 5 digits of each image; write report.json.
+Steps: open the chart URL (<your chart URL from the exam page>) in headless Chrome; the inline script holds
+points[] with label and a base64 PNG image showing the exact revenue digits. Decode each PNG, read the digits
+(visually/OCR), cross-check against the bucket height (bucket*5k approx). Write values to report.json.
+Script: regex the `points` JSON from the inline script, base64-decode each image to D01.png..D12.png, read them.
