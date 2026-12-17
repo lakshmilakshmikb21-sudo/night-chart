@@ -1,4 +1,5 @@
-Steps: open the chart URL (<your chart URL from the exam page>) in headless Chrome; the inline script holds
-points[] with label and a base64 PNG image showing the exact revenue digits. Decode each PNG, read the digits
-(visually/OCR), cross-check against the bucket height (bucket*5k approx). Write values to report.json.
-Script: regex the `points` JSON from the inline script, base64-decode each image to D01.png..D12.png, read them.
+Steps: open the chart URL ("<your chart URL from the exam page>") in headless Chrome. The inline script holds
+points=[{label,bucket,image(data:image/png base64)}]; exact revenue is rendered as a pixel-font PNG of digits.
+Decode each PNG (python base64 -> file), upscale with nearest-neighbour, read the 5 digits, cross-check with
+bucket*~5k (bar height). Week 1 = D01-D06, Week 2 = D07-D12; all 12 points exist in the script.
+Script: re.search points JSON in inline script; base64-decode each image; PIL resize x4 NEAREST; read digits.
